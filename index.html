@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Card Match Challenge</title>
+</head>
+<body>
+    <div class="bg-bubbles" id="bubbles"></div>
+
+    <!-- Splash Screen -->
+    <div class="container" id="splashScreen">
+        <div class="start-message">WELCOME! 🎴✨</div>
+        <div class="start-tagline">Flip, Match, Win! 🧠🏆</div>
+        <button class="btn" onclick="showMainMenu()">Dive In! 🚀</button>
+    </div>
+
+    <!-- Main Menu -->
+    <div class="container hidden" id="mainMenuScreen">
+        <div class="menu-title">Main Menu</div>
+        <button class="btn" onclick="showDifficulty()">Play 🎮</button>
+        <button class="btn" onclick="showSettings()">Settings ⚙️</button>
+    </div>
+
+    <!-- Difficulty Selection -->
+    <div class="container hidden" id="difficultyScreen">
+        <div class="welcome-message">Choose Your Challenge! 🎲</div>
+        <div class="custom-options">
+            <button class="btn custom-btn" onclick="setGridSize(3)">Easy 3x3 😊</button>
+            <button class="btn custom-btn" onclick="setGridSize(4)">Medium 4x4 😎</button>
+            <button class="btn custom-btn" onclick="setGridSize(5)">Hard 5x5 😈</button>
+        </div>
+        <button class="btn" onclick="startGame()">Start 🚀</button>
+        <button class="btn back-btn" onclick="showMainMenu()">Back ⬅️</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="container hidden" id="gameScreen">
+        <div class="stats">
+            <span class="score" id="score">Moves: 5</span>
+            <span class="timer" id="timer">Time: 10s ⏱️</span>
+        </div>
+        <div class="game-board" id="gameBoard"></div>
+        <button class="btn restart-btn" onclick="restartGame()">Restart 🔄</button>
+        <button class="btn back-btn" onclick="showMainMenu()">Menu ⬅️</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="container hidden" id="quizScreen">
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <button class="btn back-btn" onclick="showMainMenu()">Skip ⏭️</button>
+    </div>
+
+    <!-- Win Screen -->
+    <div class="container hidden" id="winScreen">
+        <div class="win-message">YOU WIN! 🏆🎉</div>
+        <div class="result" id="winResult"></div>
+        <button class="btn" onclick="showDifficulty()">Play Again 🔄</button>
+        <button class="btn back-btn" onclick="showMainMenu()">Menu ⬅️</button>
+    </div>
+
+    <!-- Lose Screen -->
+    <div class="container hidden" id="loseScreen">
+        <div class="lose-message">Game Over! 😢💥</div>
+        <div class="result" id="loseResult"></div>
+        <button class="btn" onclick="showDifficulty()">Try Again 🔄</button>
+        <button class="btn back-btn" onclick="showMainMenu()">Menu ⬅️</button>
+    </div>
+
+    <!-- Settings Screen -->
+    <div class="container hidden" id="settingsScreen">
+        <div class="settings-title">Settings ⚙️</div>
+        <div class="settings-option">
+            <label>Theme: </label>
+            <select id="themeSelect">
+                <option value="light">Light 🌞</option>
+                <option value="dark">Dark 🌙</option>
+            </select>
+        </div>
+        <button class="btn back-btn" onclick="showMainMenu()">Back ⬅️</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
